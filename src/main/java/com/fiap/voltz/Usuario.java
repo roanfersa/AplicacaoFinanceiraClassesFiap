@@ -93,7 +93,7 @@ public class Usuario {
         this.nomeUsuario = nomeUsuario;
     }
     
-    @Override
+        @Override
     public String toString() {
         return "Usuario{" +
                 "idUsuario=" + idUsuario +
@@ -104,4 +104,15 @@ public class Usuario {
                 ", nomeUsuario='" + nomeUsuario + '\'' +
                 '}';
     }
-}
+
+    // Atualização simples (sem parâmetros)
+    public void atualizarDados() {
+        System.out.println("Dados do usuário atualizados com sucesso!");
+    }
+
+    // Atualização com nome e email (OVERLOAD - POLIMORFISMO ESTÁTICO)
+    public void atualizarDados(String nomeUsuario, String emailUsuario) {
+        this.nomeUsuario = nomeUsuario;
+        this.emailUsuario = emailUsuario;
+        System.out.println("Usuário atualizado: " + nomeUsuario + " <" + emailUsuario + ">");
+    }
