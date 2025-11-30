@@ -1,13 +1,22 @@
 package com.fiap.voltz;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.io.FileWriter;
+import java.io.FileReader;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.File;
+
 /**
  * Classe principal do sistema financeiro VOLTZ - Missão Tio Patinhas
  * Demonstra o funcionamento de todas as classes desenvolvidas conforme o diagrama ER
+ * Inclui exemplos de ArrayList, HashMap e manipulação de arquivos
  */
 public class Main {
     public static void main(String[] args) {
         System.out.println("=== SISTEMA FINANCEIRO VOLTZ - MISSÃO TIO PATINHAS ===");
-        System.out.println("=== SPRINT 3 - IMPLEMENTAÇÃO COMPLETA DAS CLASSES JAVA ===\n");
+        System.out.println("=== SPRINT 4 - IMPLEMENTAÇÃO COMPLETA DAS CLASSES JAVA ===\n");
         
         try {
             // 1. CRIANDO USUÁRIOS
@@ -40,6 +49,8 @@ public class Main {
             rel1.exibirRelacionamento();
             System.out.println();
             rel2.exibirRelacionamento();
+            System.out.println();
+            rel3.exibirRelacionamento();
             System.out.println();
             
             // 4. CRIANDO CRIPTOATIVOS
@@ -148,18 +159,158 @@ public class Main {
             auth2.realizarLogin();
             System.out.println();
             
-            // 12. RESUMO FINAL
-            System.out.println("12. RESUMO FINAL DO SISTEMA...");
-            System.out.println("✅ Usuários criados: 3");
-            System.out.println("✅ Empresas criadas: 2");
-            System.out.println("✅ Relacionamentos Usuário-Empresa: 3");
-            System.out.println("✅ Criptoativos cadastrados: 3");
-            System.out.println("✅ Contas criadas: 3");
-            System.out.println("✅ Aprovações processadas: 2");
-            System.out.println("✅ Transações realizadas: 3");
-            System.out.println("✅ Relatórios gerados: 2");
-            System.out.println("✅ Autenticações configuradas: 2");
-            System.out.println("✅ Alertas configurados: 2");
+            // 12. UTILIZANDO ARRAYLIST
+            System.out.println("12. UTILIZANDO ARRAYLIST...");
+            ArrayList<Usuario> listaUsuarios = new ArrayList<>();
+            listaUsuarios.add(usuario1);
+            listaUsuarios.add(usuario2);
+            listaUsuarios.add(usuario3);
+            
+            System.out.println("Total de usuários na lista: " + listaUsuarios.size());
+            System.out.println("Usuários cadastrados:");
+            for (Usuario usuario : listaUsuarios) {
+                System.out.println("  - " + usuario.getNomeUsuario() + " (" + usuario.getTipoUsuario() + ")");
+            }
+            System.out.println();
+            
+            ArrayList<Transacao> listaTransacoes = new ArrayList<>();
+            listaTransacoes.add(transacao1);
+            listaTransacoes.add(transacao2);
+            listaTransacoes.add(transacao3);
+            
+            System.out.println("Total de transações: " + listaTransacoes.size());
+            double valorTotalTransacoes = 0.0;
+            for (Transacao transacao : listaTransacoes) {
+                valorTotalTransacoes += transacao.getValorTransacao();
+            }
+            System.out.println("Valor total das transações: R$ " + valorTotalTransacoes);
+            System.out.println();
+            
+            // 13. UTILIZANDO HASHMAP
+            System.out.println("13. UTILIZANDO HASHMAP...");
+            HashMap<Integer, Usuario> mapaUsuarios = new HashMap<>();
+            mapaUsuarios.put(usuario1.getIdUsuario(), usuario1);
+            mapaUsuarios.put(usuario2.getIdUsuario(), usuario2);
+            mapaUsuarios.put(usuario3.getIdUsuario(), usuario3);
+            
+            System.out.println("Usuários no mapa (por ID):");
+            for (Integer id : mapaUsuarios.keySet()) {
+                Usuario usuario = mapaUsuarios.get(id);
+                System.out.println("  ID " + id + ": " + usuario.getNomeUsuario());
+            }
+            System.out.println();
+            
+            HashMap<String, Criptoativo> mapaCriptoativos = new HashMap<>();
+            mapaCriptoativos.put(bitcoin.getSimboloCripto(), bitcoin);
+            mapaCriptoativos.put(ethereum.getSimboloCripto(), ethereum);
+            mapaCriptoativos.put(cardano.getSimboloCripto(), cardano);
+            
+            System.out.println("Criptoativos no mapa (por símbolo):");
+            for (String simbolo : mapaCriptoativos.keySet()) {
+                Criptoativo cripto = mapaCriptoativos.get(simbolo);
+                System.out.println("  " + simbolo + ": " + cripto.getNomeCripto() + " - R$ " + cripto.getCotacaoAtual());
+            }
+            System.out.println();
+            
+            HashMap<Integer, Double> mapaSaldoContas = new HashMap<>();
+            mapaSaldoContas.put(contaCorrente1.getIdConta(), contaCorrente1.getLimiteCredito());
+            mapaSaldoContas.put(contaPoupanca1.getIdConta(), contaPoupanca1.getTaxaRendimento());
+            mapaSaldoContas.put(contaCorrente2.getIdConta(), contaCorrente2.getLimiteCredito());
+            
+            System.out.println("Saldo/Limite das contas:");
+            for (Integer idConta : mapaSaldoContas.keySet()) {
+                System.out.println("  Conta ID " + idConta + ": R$ " + mapaSaldoContas.get(idConta));
+            }
+            System.out.println();
+            
+            // 14. MANIPULAÇÃO DE ARQUIVOS
+            System.out.println("14. MANIPULAÇÃO DE ARQUIVOS...");
+            String nomeArquivo = "relatorio_voltz.txt";
+            String nomeArquivoEntrada = "dados_entrada.txt";
+            
+            // Escrevendo dados em arquivo
+            try (FileWriter escritor = new FileWriter(nomeArquivo)) {
+                escritor.write("=== RELATÓRIO DO SISTEMA VOLTZ ===\n");
+                escritor.write("Data: 2025-10-29\n\n");
+                escritor.write("USUÁRIOS CADASTRADOS:\n");
+                for (Usuario usuario : listaUsuarios) {
+                    escritor.write("- " + usuario.getNomeUsuario() + " (" + usuario.getEmailUsuario() + ")\n");
+                }
+                escritor.write("\nTRANSAÇÕES REALIZADAS:\n");
+                for (Transacao transacao : listaTransacoes) {
+                    escritor.write("- " + transacao.getTipoTransacao() + ": R$ " + transacao.getValorTransacao() + "\n");
+                }
+                escritor.write("\nCRIPTOATIVOS:\n");
+                for (Criptoativo cripto : mapaCriptoativos.values()) {
+                    escritor.write("- " + cripto.getNomeCripto() + " (" + cripto.getSimboloCripto() + "): R$ " + cripto.getCotacaoAtual() + "\n");
+                }
+                escritor.write("\n=== FIM DO RELATÓRIO ===\n");
+                System.out.println("Arquivo '" + nomeArquivo + "' criado com sucesso!");
+            } catch (IOException e) {
+                System.err.println("Erro ao escrever arquivo: " + e.getMessage());
+            }
+            
+            // Criando arquivo de entrada para leitura
+            try (FileWriter escritorEntrada = new FileWriter(nomeArquivoEntrada)) {
+                escritorEntrada.write("Bitcoin,250000.0\n");
+                escritorEntrada.write("Ethereum,15000.0\n");
+                escritorEntrada.write("Cardano,2.5\n");
+                System.out.println("Arquivo '" + nomeArquivoEntrada + "' criado com sucesso!");
+            } catch (IOException e) {
+                System.err.println("Erro ao criar arquivo de entrada: " + e.getMessage());
+            }
+            
+            // Lendo dados de arquivo
+            File arquivo = new File(nomeArquivoEntrada);
+            if (arquivo.exists()) {
+                try (BufferedReader leitor = new BufferedReader(new FileReader(nomeArquivoEntrada))) {
+                    System.out.println("\nLendo dados do arquivo '" + nomeArquivoEntrada + "':");
+                    String linha;
+                    int numeroLinha = 1;
+                    while ((linha = leitor.readLine()) != null) {
+                        System.out.println("  Linha " + numeroLinha + ": " + linha);
+                        numeroLinha++;
+                    }
+                    System.out.println("Arquivo lido com sucesso!");
+                } catch (IOException e) {
+                    System.err.println("Erro ao ler arquivo: " + e.getMessage());
+                }
+            } else {
+                System.out.println("Arquivo '" + nomeArquivoEntrada + "' não encontrado.");
+            }
+            
+            // Lendo o arquivo de relatório criado
+            File arquivoRelatorio = new File(nomeArquivo);
+            if (arquivoRelatorio.exists()) {
+                try (BufferedReader leitor = new BufferedReader(new FileReader(nomeArquivo))) {
+                    System.out.println("\nConteúdo do relatório gerado:");
+                    System.out.println("----------------------------------------");
+                    String linha;
+                    while ((linha = leitor.readLine()) != null) {
+                        System.out.println(linha);
+                    }
+                    System.out.println("----------------------------------------");
+                } catch (IOException e) {
+                    System.err.println("Erro ao ler arquivo de relatório: " + e.getMessage());
+                }
+            }
+            System.out.println();
+            
+            // 15. RESUMO FINAL
+            System.out.println("15. RESUMO FINAL DO SISTEMA...");
+            System.out.println("Usuários criados: 3");
+            System.out.println("Empresas criadas: 2");
+            System.out.println("Relacionamentos Usuário-Empresa: 3");
+            System.out.println("Criptoativos cadastrados: 3");
+            System.out.println("Contas criadas: 3");
+            System.out.println("Aprovações processadas: 2");
+            System.out.println("Transações realizadas: 3");
+            System.out.println("Relatórios gerados: 2");
+            System.out.println("Autenticações configuradas: 2");
+            System.out.println("Alertas configurados: 2");
+            System.out.println("ArrayList utilizado para gerenciar listas de objetos");
+            System.out.println("HashMap utilizado para mapeamento de dados");
+            System.out.println("Manipulação de arquivos (leitura e escrita) implementada");
             System.out.println();
             
         } catch (Exception e) {
