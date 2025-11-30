@@ -1,6 +1,6 @@
 # Sistema Financeiro VOLTZ - Missão Tio Patinhas
 
-## Sprint 3 - Implementação Completa das Classes Java
+## Sprint 4 - Implementação Completa das Classes Java
 
 Este projeto implementa um sistema financeiro completo baseado no diagrama de entidade-relacionamento fornecido para a atividade da Fase 3 do curso FIAP. O sistema gerencia usuários, empresas, contas, criptoativos, transações e todos os relacionamentos entre essas entidades.
 
@@ -84,26 +84,64 @@ Este projeto implementa um sistema financeiro completo baseado no diagrama de en
 
 ## Características Implementadas
 
-✅ **Herança**: ContaCorrente e ContaPoupanca herdam de Conta
-✅ **Getters e Setters**: Todas as classes possuem getters e setters completos
-✅ **Try-Catch**: Classe Main utiliza try-catch para tratamento de exceções
-✅ **Arquivos Separados**: Cada classe em seu próprio arquivo (.java)
-✅ **Encapsulamento**: Atributos privados com acesso controlado
-✅ **Polimorfismo**: Métodos abstratos implementados nas classes filhas
-✅ **Relacionamentos**: Todas as FK implementadas conforme diagrama ER
-✅ **Funcionalidades Específicas**: Métodos únicos para cada tipo de entidade
+- **Herança**: ContaCorrente e ContaPoupanca herdam de Conta
+- **Getters e Setters**: Todas as classes possuem getters e setters completos
+- **Try-Catch**: Classe Main utiliza try-catch para tratamento de exceções
+- **Arquivos Separados**: Cada classe em seu próprio arquivo (.java)
+- **Encapsulamento**: Atributos privados com acesso controlado
+- **Polimorfismo**: Métodos abstratos implementados nas classes filhas
+- **Relacionamentos**: Todas as FK implementadas conforme diagrama ER
+- **Funcionalidades Específicas**: Métodos únicos para cada tipo de entidade
+- **ArrayList**: Utilizado para gerenciar listas dinâmicas de objetos (usuários, transações)
+- **HashMap**: Utilizado para mapeamento de dados (usuários por ID, criptoativos por símbolo)
+- **Manipulação de Arquivos**: Leitura e escrita de arquivos (FileWriter, FileReader, BufferedReader)
 
 ## Como Executar
 
-1. Compile todos os arquivos Java:
+### Pré-requisitos
+- Java JDK instalado (versão 8 ou superior)
+- Verifique a instalação:
 ```bash
-javac -d . *.java
+java -version
+javac -version
 ```
 
-2. Execute a classe Main:
+### Opção 1: Compilação e Execução Manual
+
+1. Navegue até o diretório do projeto:
+```bash
+cd "AplicacaoFinanceiraClassesFiap"
+```
+
+2. Compile todos os arquivos Java:
+```bash
+javac -d . src/main/java/com/fiap/voltz/*.java
+```
+
+3. Execute a classe Main:
 ```bash
 java com.fiap.voltz.Main
 ```
+
+### Opção 2: Compilação e Execução em um único comando
+
+```bash
+cd "AplicacaoFinanceiraClassesFiap" && javac -d . src/main/java/com/fiap/voltz/*.java && java com.fiap.voltz.Main
+```
+
+### Opção 3: Usando diretório de saída separado
+
+```bash
+cd "AplicacaoFinanceiraClassesFiap"
+mkdir -p build
+javac -d build src/main/java/com/fiap/voltz/*.java
+java -cp build com.fiap.voltz.Main
+```
+
+### Arquivos Gerados
+Após a execução, os seguintes arquivos serão criados no diretório do projeto:
+- `relatorio_voltz.txt` - Relatório completo do sistema
+- `dados_entrada.txt` - Arquivo de dados de entrada para leitura
 
 ## Requisitos Atendidos
 
@@ -115,6 +153,9 @@ java com.fiap.voltz.Main
 - [x] Arquivos separados para cada classe
 - [x] Todos os relacionamentos do diagrama implementados
 - [x] Funcionalidades específicas de cada entidade implementadas
+- [x] Utilização de ArrayList para gerenciar coleções dinâmicas
+- [x] Utilização de HashMap para mapeamento de dados
+- [x] Manipulação de arquivos (leitura e escrita) implementada
 
 ## Funcionalidades Demonstradas
 
@@ -127,5 +168,8 @@ java com.fiap.voltz.Main
 - Alertas de preços de criptoativos
 - Operações específicas de contas correntes e poupança
 - Controle de aprovações e status de transações
+- Gerenciamento de listas com ArrayList (usuários, transações)
+- Mapeamento de dados com HashMap (usuários por ID, criptoativos por símbolo)
+- Leitura e escrita de arquivos (geração de relatórios e leitura de dados)
 
 Este projeto demonstra os conceitos de Programação Orientada a Objetos (POO) aplicados a um sistema financeiro completo com criptoativos, seguindo rigorosamente o diagrama de entidade-relacionamento fornecido.
